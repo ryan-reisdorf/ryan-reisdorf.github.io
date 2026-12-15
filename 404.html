@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found · Ryan Reisdorf</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-name" href="/">Ryan Reisdorf <span class="nav-handle">/ anon</span></a>
+  <nav aria-label="Sections">
+    <a href="/#work">Work</a>
+    <a href="/#about">About</a>
+    <a href="/games/">Games</a>
+    <a href="/resume.html">Resume</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head wrap nf">
+    <p class="mono nf-code">HTTP 404 · NOT FOUND</p>
+    <h1>Nothing here.</h1>
+    <pre class="nf-log mono" aria-label="Log">$ grep -r "<span id="nf-path">this page</span>" /
+grep: no matches found
+$ cd ~ </pre>
+    <a class="profile-link" href="/">Back to the home page →</a>
+  </section>
+</main>
+
+<script>document.getElementById('nf-path').textContent = location.pathname;</script>
+</body>
+</html>

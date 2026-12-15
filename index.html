@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ryan Reisdorf</title>
 <meta name="description" content="Ryan Reisdorf — Systems &amp; QA Specialist at Nagios.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryan Reisdorf / anon">
+<meta property="og:title" content="Ryan Reisdorf">
+<meta property="og:description" content="Ryan Reisdorf — Systems &amp; QA Specialist at Nagios.">
+<meta property="og:url" content="https://ryan-reisdorf.github.io/">
+<meta property="og:image" content="https://ryan-reisdorf.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ryan-reisdorf.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -18,6 +30,7 @@
     <a href="#work">Work</a>
     <a href="#about">About</a>
     <a href="games/index.html">Games</a>
+    <a href="resume.html">Resume</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -60,7 +73,16 @@
         <div class="card-body">
           <h3>Hack The Box</h3>
           <p>Blue team labs, Sherlocks, and writeups.</p>
+          <p class="card-stats mono" data-htb-stats hidden></p>
           <p class="card-meta mono">Training · 2026– →</p>
+        </div>
+      </a>
+      <a class="card card-link" href="writeups/index.html">
+        <div class="card-media"><span class="icons"><svg class="icon" width="44" height="44" viewBox="0 0 24 24" role="img" aria-label="Writeup"><title>Writeup</title><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM7 12v1.5h10V12H7zm0 3.5V17h10v-1.5H7zm0-7V10h5V8.5H7z"/></svg></span></div>
+        <div class="card-body">
+          <h3>Writeups</h3>
+          <p>Sherlock and forensics investigations, step by step.</p>
+          <p class="card-meta mono">Blue team · 2026– →</p>
         </div>
       </a>
     </div>
@@ -72,6 +94,8 @@
       <p class="about-lead">Systems &amp; QA Specialist at Nagios. Cybersecurity grad student.</p>
       <dl class="facts">
         <div><dt class="mono">Education</dt><dd>M.S. Cybersecurity, UW–La Crosse ’27<br>B.S. CIT, Minnesota State Mankato ’25</dd></div>
+        <div><dt class="mono">Now</dt><dd>M.S. Digital Forensics coursework, capstone 2027<br>Hack The Box Sherlocks and writeups<br>Next up: Security+</dd></div>
+        <div><dt class="mono">Resume</dt><dd><a class="profile-link" href="resume.html">View</a> · <a class="profile-link" href="resume.pdf" download="Ryan_Reisdorf_Resume.pdf">PDF ↓</a></dd></div>
         <div><dt class="mono">Certified</dt><dd class="with-icon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Google"><title>Google</title><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg> Google Cybersecurity</dd></div>
       </dl>
     </div>
@@ -83,7 +107,7 @@
 
   <section id="contact" class="section wrap">
     <h2 class="section-label mono"><span>03</span> Contact</h2>
-    <p class="contact-big"><a href="mailto:ryanbreisdorf@gmail.com">ryanbreisdorf@gmail.com</a></p>
+    <p class="contact-big"><a href="mailto:ryanbreisdorf@proton.me">ryanbreisdorf@proton.me</a></p>
     <ul class="links">
       <li><a class="with-icon" href="https://github.com/ryan-reisdorf" rel="me noopener"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="GitHub"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub ↗</a></li>
       <li><a href="https://www.linkedin.com/in/ryan-reisdorf" rel="me noopener">LinkedIn ↗</a></li>
@@ -98,6 +122,18 @@
 </footer>
 
 <script src="ferrofluid.js"></script>
+<script>
+  // Live Hack The Box numbers for the card, from the nightly sync.
+  fetch('data/htb-stats.json', { cache: 'no-cache' }).then((r) => r.json()).then((s) => {
+    const label = { sherlock: 'Sherlocks', machine: 'machines', challenge: 'challenges', prolab: 'Pro Labs', fortress: 'Fortresses', endgame: 'Endgames', sp: 'Starting Point' };
+    const parts = Object.entries(s.byType || {}).filter(([, v]) => v.completed > 0)
+      .sort((a, b) => b[1].completed - a[1].completed).map(([t, v]) => `${v.completed} ${label[t] || t}`);
+    if (!parts.length) return;
+    const el = document.querySelector('[data-htb-stats]');
+    el.textContent = parts.join(' · ') + ` · ${s.completed} of ${s.total.toLocaleString()} labs`;
+    el.hidden = false;
+  }).catch(() => {});
+</script>
 <script src="glitch.js"></script>
 </body>
 </html>

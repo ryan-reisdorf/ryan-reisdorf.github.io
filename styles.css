@@ -144,6 +144,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .card h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
 .card p { color: var(--muted); }
 .card-meta { margin-top: 8px; }
+.card .card-stats { margin-top: 8px; color: var(--fg); font-size: 14px; }
 
 /* About */
 .about {
@@ -285,3 +286,81 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 @media (max-width: 560px) { .nav { flex-wrap: wrap; row-gap: 6px; padding-block: 14px; } html { scroll-padding-top: 96px; } }
 .profile-link { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
 .profile-link:hover { text-decoration-thickness: 2px; }
+
+/* Writeups */
+.page-intro { max-width: 640px; color: var(--muted); font-size: 19px; line-height: 1.45; }
+.wu-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.wu-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.wu-item h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+.wu-item p { color: var(--muted); font-size: 14px; }
+.wu-tag { white-space: nowrap; text-decoration: none; }
+a.wu-tag:hover { text-decoration: underline; text-underline-offset: 4px; }
+.is-locked .wu-tag, .is-locked h3 { color: var(--muted); }
+.wu-list .empty { padding: 20px 0; }
+.wu-meta { color: var(--muted); margin-bottom: 24px; }
+.post { max-width: 720px; line-height: 1.65; overflow-wrap: anywhere; }
+.post > * + * { margin-top: 16px; }
+.post h2, .post h3, .post h4 { font-weight: 500; letter-spacing: -0.01em; margin-top: 32px; }
+.post h2 { font-size: 26px; } .post h3 { font-size: 22px; } .post h4 { font-size: 18px; }
+.post ul, .post ol { padding-left: 22px; }
+.post code { font-family: var(--mono); font-size: 14px; background: var(--tint); padding: 1px 5px; }
+.post pre { overflow-x: auto; padding: 16px; background: var(--tint); border: 1px solid var(--line); }
+.post pre code { background: none; padding: 0; }
+.post blockquote { margin: 0; border-left: 2px solid var(--fg); padding-left: 16px; color: var(--muted); }
+.post img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+
+/* Resume */
+.resume > * { max-width: 880px; }
+.resume { padding-bottom: clamp(72px, 10vw, 140px); display: grid; gap: 40px; }
+.r-head { display: grid; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.r-name { font-size: clamp(32px, 5vw, 48px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.r-contact { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--muted); font-size: 14px; }
+.r-contact a { text-decoration: none; }
+.r-sec { display: grid; gap: 12px; }
+.r-label { font-size: 13px; font-weight: 400; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.r-skills { display: grid; gap: 8px; margin: 0; }
+.r-skills div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; }
+.r-skills dt { font-weight: 500; }
+.r-skills dd { margin: 0; }
+.r-job { display: grid; gap: 6px; }
+.r-job + .r-job { margin-top: 16px; }
+.r-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.r-row h4 { margin: 0; font-size: 20px; font-weight: 500; }
+.r-row span { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.r-role { color: var(--muted); }
+.resume ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.resume strong { font-weight: 500; }
+.r-split { grid-template-columns: 3fr 2fr; gap: 40px; }
+.r-split > div { display: grid; gap: 8px; align-content: start; }
+@media (max-width: 720px) {
+  .r-skills div { grid-template-columns: 1fr; gap: 0; }
+  .r-split { grid-template-columns: 1fr; }
+}
+
+/* Print: the resume page prints (and exports) as a one-page resume. */
+@page { size: letter; margin: 0.5in 0.55in; }
+@media print {
+  .nav, .footer, .page-head { display: none !important; }
+  body { font-size: 10pt; line-height: 1.3; }
+  .resume { max-width: none; padding: 0; gap: 10pt; }
+  .r-head { padding-bottom: 9pt; gap: 4pt; }
+  .r-name { font-size: 25pt; }
+  .r-contact { font-size: 9pt; color: #444; }
+  .r-sec { gap: 5pt; break-inside: avoid; }
+  .r-label { font-size: 8.5pt; color: #555; }
+  .r-skills { gap: 3pt; }
+  .r-skills div { grid-template-columns: 1.55in 1fr; gap: 10pt; }
+  .r-job { gap: 3pt; }
+  .r-job + .r-job { margin-top: 5pt; }
+  .r-row h4 { font-size: 12pt; }
+  .r-row span { font-size: 9pt; color: #444; }
+  .r-role { color: #444; }
+  .resume ul { gap: 2.5pt; padding-left: 14pt; }
+  .r-split { grid-template-columns: 1fr 1fr; gap: 24pt; }
+}
+
+/* 404 */
+.nf { min-height: 100svh; align-content: center; }
+.nf-code { color: var(--muted); }
+.nf-log { margin: 0; padding: 16px 20px; background: var(--tint); border: 1px solid var(--line); font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.nf-log { text-transform: none; letter-spacing: 0; }

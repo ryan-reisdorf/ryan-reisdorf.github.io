@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writeups · Ryan Reisdorf</title>
+<meta name="description" content="Hack The Box writeups by Ryan Reisdorf: Sherlocks, forensics and blue team investigations.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryan Reisdorf / anon">
+<meta property="og:title" content="Writeups · Ryan Reisdorf">
+<meta property="og:description" content="Hack The Box writeups by Ryan Reisdorf: Sherlocks, forensics and blue team investigations.">
+<meta property="og:url" content="https://ryan-reisdorf.github.io/writeups/">
+<meta property="og:image" content="https://ryan-reisdorf.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ryan-reisdorf.github.io/writeups/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-name" href="../index.html">Ryan Reisdorf <span class="nav-handle">/ anon</span></a>
+  <nav aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../games/index.html">Games</a>
+    <a href="../resume.html">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head wrap">
+    <a class="back mono" href="../index.html">← Back</a>
+    <h1>Writeups</h1>
+    <p class="page-intro">Hack The Box investigations, mostly Sherlocks and forensics. Hack The Box only allows solutions for retired content, so active labs stay locked until they retire.</p>
+  </section>
+
+  <section class="section section-tight wrap">
+    <h2 class="section-label mono"><span>01</span> Labs</h2>
+    <ul class="wu-list" id="wu-list"><li class="empty">Loading…</li></ul>
+  </section>
+
+  <section class="section section-tight wrap" id="reader" hidden>
+    <h2 class="section-label mono"><span>02</span> <span id="reader-title">Writeup</span></h2>
+    <p class="wu-meta mono" id="reader-meta"></p>
+    <p id="reader-video" hidden></p>
+    <article class="post" id="reader-body"></article>
+  </section>
+</main>
+
+<footer class="footer wrap mono">
+  <span>© 2026 Ryan Reisdorf</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script src="../htb/markdown.js"></script>
+<script>
+(() => {
+  const TYPE = { machine: 'Machine', challenge: 'Challenge', sherlock: 'Sherlock', prolab: 'Pro Lab', endgame: 'Endgame', fortress: 'Fortress', sp: 'Starting Point' };
+  const list = document.getElementById('wu-list');
+  const make = (tag, props = {}, kids = []) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
+  const safeVideo = (u) => /^https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\//.test(String(u || '')) ? u : null;
+  const safeWriteup = (p) => /^writeups\/[\w./-]+\.md$/.test(String(p || '')) && !p.includes('..') ? p : null;
+
+  Promise.all([
+    fetch('../data/htb-extras.json', { cache: 'no-cache' }).then((r) => r.json()),
+    fetch('../data/htb.json').then((r) => r.json()),
+  ]).then(([extras, data]) => {
+    const byId = new Map(data.nodes.map((n) => [n.id, n]));
+    const items = Object.entries(extras)
+      .filter(([id, e]) => !id.startsWith('_') && e && (e.writeup || e.video) && byId.has(id))
+      .map(([id, e]) => ({ id, e, n: byId.get(id) }))
+      .sort((a, b) => String(b.n.completedAt || '').localeCompare(String(a.n.completedAt || '')) || a.n.name.localeCompare(b.n.name));
+
+    list.replaceChildren();
+    if (!items.length) { list.append(make('li', { className: 'empty', textContent: 'No writeups published yet. The first ones are on the way.' })); return; }
+
+    for (const { id, e, n } of items) {
+      const meta = [TYPE[n.type], n.difficulty, n.category || n.os].filter(Boolean).join(' · ');
+      const locked = !n.retired;
+      const row = make('li', { className: 'wu-item' + (locked ? ' is-locked' : '') });
+      const head = make('div', {}, [make('h3', { textContent: n.name }), make('p', { className: 'mono', textContent: meta })]);
+      const action = locked
+        ? make('span', { className: 'mono wu-tag', textContent: 'After retirement' })
+        : make('a', { className: 'mono wu-tag', href: '#' + id, textContent: safeWriteup(e.writeup) ? 'Read →' : 'Watch →' });
+      row.append(head, action);
+      list.append(row);
+    }
+
+    const open = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const item = items.find((i) => i.id === id && i.n.retired);
+      const reader = document.getElementById('reader');
+      if (!item) { reader.hidden = true; return; }
+      const { e, n } = item;
+      reader.hidden = false;
+      document.getElementById('reader-title').textContent = n.name;
+      document.getElementById('reader-meta').textContent = [TYPE[n.type], n.difficulty, n.category || n.os].filter(Boolean).join(' · ');
+      const video = document.getElementById('reader-video'), v = safeVideo(e.video);
+      video.hidden = !v;
+      video.replaceChildren(...(v ? [make('a', { className: 'profile-link', href: v, rel: 'noopener', textContent: 'Video walkthrough ↗' })] : []));
+      const body = document.getElementById('reader-body'), w = safeWriteup(e.writeup);
+      if (!w) { body.replaceChildren(); return; }
+      body.textContent = 'Loading writeup…';
+      const url = new URL('../' + w, location.href).href;
+      fetch(url).then((r) => { if (!r.ok) throw new Error(); return r.text(); })
+        .then((md) => body.replaceChildren(window.renderMarkdown(md, url)))
+        .catch(() => { body.textContent = 'The writeup could not be loaded.'; });
+      reader.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    addEventListener('hashchange', open);
+    open();
+  }).catch(() => { list.replaceChildren(make('li', { className: 'empty', textContent: 'Writeups could not be loaded.' })); });
+})();
+</script>
+</body>
+</html>

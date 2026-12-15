@@ -14,6 +14,7 @@ import { layout, CONFIG } from './htb-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data', 'htb.json');
+const STATS = path.join(ROOT, 'data', 'htb-stats.json');
 const PAGE = path.join(ROOT, 'htb.html');
 const BASE = (process.env.HTB_API_BASE || 'https://labs.hackthebox.com/api/v4').replace(/\/$/, '');
 const HOST = new URL(BASE).origin;
@@ -304,6 +305,11 @@ async function main() {
     await writeFile(DATA, JSON.stringify({ ...body, syncedAt: new Date().toISOString() }) + '\n');
     console.log('Wrote data/htb.json');
   }
+  // Small summary for the Hack The Box card on the home page (htb.json is too big to load there).
+  const stats = { completed: 0, total: result.nodes.length, byType: {} };
+  for (const [type, [done, all]] of Object.entries(counts)) { stats.byType[type] = { completed: done, total: all }; stats.completed += done; }
+  const statsText = JSON.stringify(stats) + '\n';
+  if ((await readFile(STATS, 'utf8').catch(() => '')) !== statsText) { await writeFile(STATS, statsText); console.log('Wrote data/htb-stats.json'); }
   // Keep the plain (no-JS, screen reader) list in htb.html in step with the data.
   const page = await readFile(PAGE, 'utf8').catch(() => null);
   const marks = /(<!-- htb-list:start -->)[\s\S]*?(<!-- htb-list:end -->)/;

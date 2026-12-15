@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume · Ryan Reisdorf</title>
+<meta name="description" content="Resume of Ryan Reisdorf: Systems &amp; QA Specialist at Nagios and M.S. Cybersecurity student focused on cyber defense.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryan Reisdorf / anon">
+<meta property="og:title" content="Resume · Ryan Reisdorf">
+<meta property="og:description" content="Resume of Ryan Reisdorf: Systems &amp; QA Specialist at Nagios and M.S. Cybersecurity student focused on cyber defense.">
+<meta property="og:url" content="https://ryan-reisdorf.github.io/resume.html">
+<meta property="og:image" content="https://ryan-reisdorf.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ryan-reisdorf.github.io/resume.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-name" href="index.html">Ryan Reisdorf <span class="nav-handle">/ anon</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#about">About</a>
+    <a href="games/index.html">Games</a>
+    <a href="resume.html" aria-current="page">Resume</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head wrap">
+    <a class="back mono" href="index.html">← Back</a>
+    <h1>Resume</h1>
+    <a class="profile-link" href="resume.pdf" download="Ryan_Reisdorf_Resume.pdf">Download PDF ↓</a>
+  </section>
+
+  <article class="resume wrap">
+    <header class="r-head">
+      <h2 class="r-name">Ryan Reisdorf</h2>
+      <p class="r-contact mono">
+        <a href="mailto:ryanbreisdorf@proton.me">ryanbreisdorf@proton.me</a>
+        <span>linkedin.com/in/ryan-reisdorf</span>
+        <span>ryan-reisdorf.github.io</span>
+      </p>
+    </header>
+
+    <section class="r-sec">
+      <h3 class="r-label mono">Summary</h3>
+      <p>Systems &amp; QA Specialist at Nagios and M.S. Cybersecurity student (Digital Forensics track) working toward cyber defense, with hands-on log analysis, alert triage and escalation, Linux hardening, access reviews and test automation.</p>
+    </section>
+
+    <section class="r-sec">
+      <h3 class="r-label mono">Skills</h3>
+      <dl class="r-skills">
+        <div><dt>Security &amp; monitoring</dt><dd>Splunk, Nagios Log Server (Elasticsearch/Logstash), Nagios XI, Windows Event Logs, Sysmon, MITRE ATT&amp;CK, Wireshark, Nmap, Nessus</dd></div>
+        <div><dt>Frameworks &amp; risk</dt><dd>NIST CSF 2.0, NIST RMF, NIST SP 800-30 and 800-53, ISO 27001, CIS Controls and Benchmarks, SOC 2</dd></div>
+        <div><dt>Systems</dt><dd>RHEL, Rocky, Alma, CentOS, Oracle Linux, Ubuntu, Debian; SELinux, firewalld; Windows Server, Active Directory/LDAP; Proxmox (KVM/QEMU), Docker</dd></div>
+        <div><dt>Automation</dt><dd>Python, Bash, JavaScript (Node.js), Ansible, GitLab CI/CD, Jenkins, Playwright, TestCafe, Git</dd></div>
+      </dl>
+    </section>
+
+    <section class="r-sec">
+      <h3 class="r-label mono">Experience</h3>
+      <div class="r-job">
+        <div class="r-row"><h4>Nagios</h4><span class="mono">Aug 2025 – Present</span></div>
+        <p class="r-role">Systems &amp; QA Specialist (Nov 2025 – Present) · Sys Admin Intern (Aug – Nov 2025)</p>
+        <ul>
+          <li>Troubleshot system alerts and product defects in distributed Elasticsearch/Logstash environments to find root causes.</li>
+          <li>Resolved customer issues via tickets, email, and chat, from initial triage to root cause and resolution or escalation.</li>
+          <li>Performed access reviews of Active Directory/LDAP accounts and permissions; maintained AD/LDAP servers and Proxmox virtualization.</li>
+          <li>Deployed and tested products on Red Hat-based systems (RHEL, Rocky, Alma, CentOS, Oracle Linux), managing dnf/yum packages, SELinux, and firewalld.</li>
+          <li>Co-developed a GitLab CI/CD QA pipeline with Ansible and Playwright running installs and ~300 automated tests across 5 products and 80 concurrent VMs, saving 1–2 hours per VM daily.</li>
+          <li>Independently built a Jenkins pipeline for nightly installs, regression testing, and configuring apps for testing.</li>
+          <li>Wrote knowledge base and troubleshooting docs and signed off releases through QA.</li>
+        </ul>
+      </div>
+      <div class="r-job">
+        <div class="r-row"><h4>Target</h4><span class="mono">Jul 2025 – Nov 2025</span></div>
+        <p class="r-role">Security Specialist</p>
+        <ul>
+          <li>Monitored surveillance systems and responded to incidents in a high-volume environment.</li>
+          <li>Investigated theft and return and payment fraud, reviewing video to spot patterns and repeat offenders.</li>
+          <li>Built case files with documented evidence for asset protection, police, or prosecution, and documented incidents in formal reports.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="r-sec">
+      <h3 class="r-label mono">Projects &amp; labs</h3>
+      <ul>
+        <li><strong>Hack The Box Sherlocks:</strong> blue team DFIR investigations with Windows Event Logs and Sysmon.</li>
+        <li><strong>Boot Zero Risk Management Plan (CYB 715):</strong> six-part plan for a simulated 83-person SaaS company, mapped to NIST CSF 2.0, NIST SP 800-30, SOC 2 and GDPR, with a 20-asset inventory and RTO/RPO values in Clearwater IRM.</li>
+        <li><strong>NIST RMF lifecycle:</strong> applied every RMF phase, Prepare through Monitor, to a university AD/SSO account lifecycle, focused on orphaned accounts and deprovisioning.</li>
+      </ul>
+    </section>
+
+    <section class="r-sec r-split">
+      <div>
+        <h3 class="r-label mono">Education</h3>
+        <p><strong>M.S. Cybersecurity</strong>, Digital Forensics track · University of Wisconsin–La Crosse · Expected June 2027</p>
+        <p><strong>B.S. Computer Information Technology</strong> · Minnesota State University, Mankato · 2025</p>
+      </div>
+      <div>
+        <h3 class="r-label mono">Certifications</h3>
+        <p><strong>Google Cybersecurity Professional Certificate</strong> · Coursera · 2025</p>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="footer wrap mono">
+  <span>© 2026 Ryan Reisdorf</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
